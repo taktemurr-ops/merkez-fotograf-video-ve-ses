@@ -13,205 +13,205 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 26f8d9cfba86ce95784b7c14fd0d092542169c76
+      ref: ce302f89b16086124bb2d91c75d0b2365e851239
   # Araçların ortak motoru (aynı zamanda yerel eklenti: Media3 / AVFoundation; ONNX Runtime (Android) / Core ML (iOS))
   medya_motoru:
     git:
       url: https://github.com/taktemurr-ops/medya-motoru
-      ref: 97505ff88e7613a87db95dd718e63cf41a1bcb11
+      ref: 727e01aa6c504dffd5d4a14a18db0ed7e602c300
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_fotograf_duzenleyici:
     git:
       url: https://github.com/taktemurr-ops/uyg-fotograf-duzenleyici
-      ref: 17d773786046bb8a51fd2315e4bcf80108337081
+      ref: 45457a5ae74fa2a5d7a3dac141255b13357184c2
   uyg_kolaj:
     git:
       url: https://github.com/taktemurr-ops/uyg-kolaj
-      ref: 702910e772749354ffe7b006132166f12583e984
+      ref: 67b29555e4f80e11fc5892b8bc4f1005f65e2a26
   uyg_kirp_ve_boyutlandir:
     git:
       url: https://github.com/taktemurr-ops/uyg-kirp-ve-boyutlandir
-      ref: 68d3ccb5976eb3f8601d3f3a87ec7ef2a7e8b213
+      ref: e40bd846caa37f1f76703c3f06d588efc4a6a9e3
   uyg_arka_plan_silme:
     git:
       url: https://github.com/taktemurr-ops/uyg-arka-plan-silme
-      ref: 3a56db6c509bba6355cd49a3f43c6c7c846b0cdb
+      ref: 608f853de6d415c38701c99bff4ec8519a162158
   uyg_fotograf_sikistirma:
     git:
       url: https://github.com/taktemurr-ops/uyg-fotograf-sikistirma
-      ref: ff56bb98728d819d29ab49c85417736c9f91fda8
+      ref: 9fb86084070675c1df9f76f75a43b76bc9596864
   uyg_video_kirp_ve_birlestir:
     git:
       url: https://github.com/taktemurr-ops/uyg-video-kirp-ve-birlestir
-      ref: 5dbca8f24c0d4b2c49cd111ce7b69661474d05e3
+      ref: 4dcd6e0928d566f9de4b3c48a399656cbff342a7
   uyg_gif_yapici:
     git:
       url: https://github.com/taktemurr-ops/uyg-gif-yapici
-      ref: 4bc63385451639aa5ec75018b7962236abd2f32e
+      ref: a16b9dc5d8a6e23bb5030821ddbc684d2727a0c5
   uyg_filigran_ekleme:
     git:
       url: https://github.com/taktemurr-ops/uyg-filigran-ekleme
-      ref: 0d06ab17a0a6ec2a5637d0daefa2df9d1ee64506
+      ref: b31bf1331ba48cc2e9448b5b83bb557b41784bf6
   uyg_meme_yapici:
     git:
       url: https://github.com/taktemurr-ops/uyg-meme-yapici
-      ref: f8672f5786d1af340f306105f5b36d277b8802be
+      ref: cb6ebe7ea1ef674c9cc1400c04989f425fefd41b
   uyg_gorselden_pdf:
     git:
       url: https://github.com/taktemurr-ops/uyg-gorselden-pdf
-      ref: 2c33f1ca8a73e706b49abc8f32f1f6cd65753e80
+      ref: 9e2a6789c5184c347c9427027b737fd0d128bbac
   uyg_muzik_calar:
     git:
       url: https://github.com/taktemurr-ops/uyg-muzik-calar
-      ref: b1497088ffe8ad434d108aaa938363898dbde1df
+      ref: 50ef428f1f01cf911c3321f48f9e15bf2513ba3e
   uyg_zil_sesi_yapici:
     git:
       url: https://github.com/taktemurr-ops/uyg-zil-sesi-yapici
-      ref: 193df6a7fdce01ba611dced24fb670b9398a4b13
+      ref: aef3cf67953beeebb66127f8af09d11b511be822
   uyg_ses_duzenleyici:
     git:
       url: https://github.com/taktemurr-ops/uyg-ses-duzenleyici
-      ref: 4e384014dc7eb08766ee2858761c74c3ce46fb88
+      ref: 55e7b1ff1e611e7f67dc8be74c11103b917c5d10
   uyg_beyaz_gurultu_ve_uyku_sesleri:
     git:
       url: https://github.com/taktemurr-ops/uyg-beyaz-gurultu-ve-uyku-sesleri
-      ref: 27206d9612a482e9b7d3014fb9b4f114f1fc77b4
+      ref: 1a97990622efdf1a580f38187a29cc96b9ee9ba2
   uyg_davul_pedi:
     git:
       url: https://github.com/taktemurr-ops/uyg-davul-pedi
-      ref: f8f2aaf2f7695c9b1bbdcddaa20ed12ffc4932b6
+      ref: 9f4989a88fd0198b0f6979154548ed06e5f3cb67
   uyg_piyano:
     git:
       url: https://github.com/taktemurr-ops/uyg-piyano
-      ref: fd8f2d9ffaf05d19a4a4d7d88a24e3f41134dd87
+      ref: 8e6a5b0c74b8faa32324b264b6be72eeca514774
   uyg_ses_degistirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-ses-degistirici
-      ref: 20c6fc3d30449957135ea116ff3cdb640f9aef70
+      ref: b42e84d6d0a2b89f64e0926734f41e383f5c208a
   uyg_duvar_kagidi_uretici:
     git:
       url: https://github.com/taktemurr-ops/uyg-duvar-kagidi-uretici
-      ref: 3d5f912909e94bd0af2622a3c0ba7e17eb481d8e
+      ref: 5aac495cacc7f9e6394c828f52652740d28e66f2
   uyg_filtreli_kamera:
     git:
       url: https://github.com/taktemurr-ops/uyg-filtreli-kamera
-      ref: 55e23f7e549b7e36ee83c2154c8227a32beb0c00
+      ref: 0acdb02ae39ced51f2cf1d1c1b4a9e1e07fd1ba2
   uyg_slayt_gosterisi_video:
     git:
       url: https://github.com/taktemurr-ops/uyg-slayt-gosterisi-video
-      ref: 575368c03686afebae167665ea29e0aa68832970
+      ref: ecf4ef7cd033901d4cbefe6a99153ef737bb8076
   uyg_video_sikistirma:
     git:
       url: https://github.com/taktemurr-ops/uyg-video-sikistirma
-      ref: 60c935b7991b223e69da739031456c4cbb3f6a96
+      ref: 77fb16b48d3fab1c25c0c419092c97ae5944a585
   uyg_video_hiz:
     git:
       url: https://github.com/taktemurr-ops/uyg-video-hiz
-      ref: 93e610cc3d5d8c80c3c3f41ce1cb15288d54f1a9
+      ref: ecea6cf86b4725268052c278989b9a9174b9b084
   uyg_videodan_ses_cikarma:
     git:
       url: https://github.com/taktemurr-ops/uyg-videodan-ses-cikarma
-      ref: d593b236f13f3cce55da67a789beab691f72f776
+      ref: 9ea81ea61d278dc90dbcdcd2934da45ca4739432
   uyg_otomatik_altyazi:
     git:
       url: https://github.com/taktemurr-ops/uyg-otomatik-altyazi
-      ref: 014d79303606cca05aa2fd30820522c34b7ec68c
+      ref: 66059d72720e7161f3ec5b54a0bd6435a1dd915a
   uyg_fotograf_renklendirme:
     git:
       url: https://github.com/taktemurr-ops/uyg-fotograf-renklendirme
-      ref: 422d254ab95878f8963031e053afe54aa7bae4e1
+      ref: 129fe540db96f32093c0a449e0525060dc6d90c2
   uyg_fotograf_iyilestirme:
     git:
       url: https://github.com/taktemurr-ops/uyg-fotograf-iyilestirme
-      ref: d65c910795d097be33da3f178347fc5b72220c33
+      ref: 7e05a13e0574a48e5d8c195aef9960a6522ccad2
   uyg_yuz_ve_plaka_bulaniklastirma:
     git:
       url: https://github.com/taktemurr-ops/uyg-yuz-ve-plaka-bulaniklastirma
-      ref: ff61938c651fa14ae3a968416ff52a8d016a7c3e
+      ref: b671d81f5cda3bc660675d754d8fc9b187c230be
   uyg_fotograf_bilgisi_silici:
     git:
       url: https://github.com/taktemurr-ops/uyg-fotograf-bilgisi-silici
-      ref: 7b2174a29a74a7b150272baa3f6a35468c55c2fe
+      ref: 442e03d2d0b6a0e9e045f86bb3ee20ab2ea6df9b
   uyg_kopya_fotograf_bulucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-kopya-fotograf-bulucu
-      ref: 7c40851cc72ddef1df379cfc0e2ae8603c58b96c
+      ref: ca8d19479463a7b2f4a24bb7d32f8959698e2120
   uyg_zaman_atlamali_video:
     git:
       url: https://github.com/taktemurr-ops/uyg-zaman-atlamali-video
-      ref: 0c78f08cee829ab95c703709ebf7d811ac63635c
+      ref: c7015829f7d5ecb0da8d733427e582517c8bd8fb
   uyg_ekran_goruntusu_duzenleyici:
     git:
       url: https://github.com/taktemurr-ops/uyg-ekran-goruntusu-duzenleyici
-      ref: 774da14386b7623488f551a2b1b4cb209871f436
+      ref: 28b59691d0b254c7ccc0b1e8baa1d0a0f5c8423d
   uyg_piksel_sanati_editoru:
     git:
       url: https://github.com/taktemurr-ops/uyg-piksel-sanati-editoru
-      ref: ac65e05c70bcba861f3cb8a86a2f0b7865d613f0
+      ref: 56f03c7fa9358614b574ab1af7c9390dbab0c001
   uyg_dijital_resim_ve_boyama:
     git:
       url: https://github.com/taktemurr-ops/uyg-dijital-resim-ve-boyama
-      ref: 32db120fe33a8b8151f3e81c3bd5c4a83aba11bf
+      ref: 017e3dd50acfa2dd78d193392a94c99961485a8a
   uyg_logo_tasarimi:
     git:
       url: https://github.com/taktemurr-ops/uyg-logo-tasarimi
-      ref: 8aa6a9309f811cb1a898738439f78143827c17dc
+      ref: a34be5ec4f10e0da6938148c769dd535612cb2e4
   uyg_davetiye_ve_kart_tasarimi:
     git:
       url: https://github.com/taktemurr-ops/uyg-davetiye-ve-kart-tasarimi
-      ref: 8c6fd5a728acbf5342c4386564acf40595e80b17
+      ref: cf2297af47f4d80072c3ce0cecaf2901e30d7e4d
   uyg_afis_ve_sosyal_medya_tasarimi:
     git:
       url: https://github.com/taktemurr-ops/uyg-afis-ve-sosyal-medya-tasarimi
-      ref: 7fdf50baedc9efe0e308582c66d66b01ff0bce75
+      ref: d479bfa58737987ce126bde051b6756b1e2012d6
   uyg_podcast_kaydi:
     git:
       url: https://github.com/taktemurr-ops/uyg-podcast-kaydi
-      ref: 639afca9db51f9dd2c20c962e596c9ee7bd48e32
+      ref: a59a41c93e96b3477bfefecc59bca872568fe107
   uyg_ses_yukseltici:
     git:
       url: https://github.com/taktemurr-ops/uyg-ses-yukseltici
-      ref: 9dea65931b803afa437d5f98497fd721488bbc90
+      ref: 8a3ddcaac73cc5a7282f9f418dc605ddec976a3a
   uyg_gurultu_azaltma:
     git:
       url: https://github.com/taktemurr-ops/uyg-gurultu-azaltma
-      ref: 2c5ab8fd26de41383fdbca750ab4e50c2cc31b11
+      ref: f54308e7df9218b646b209a4db45ff45ccdf115d
   uyg_ses_formati_donusturucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-ses-formati-donusturucu
-      ref: 3d9edcf421fbda74c5d64dbd42a6d8b3e13e1f0d
+      ref: b711e1687684a2ab891256dc22bb276046d438ab
   uyg_dongu_ve_ritim_yapici:
     git:
       url: https://github.com/taktemurr-ops/uyg-dongu-ve-ritim-yapici
-      ref: 104b5b33eb8a633464dc245cc9d1d019e6d6f06d
+      ref: 78a1fd0dd166747c8cef86e2e298e7a0a71703c0
   uyg_sentezleyici:
     git:
       url: https://github.com/taktemurr-ops/uyg-sentezleyici
-      ref: d71c72bc6421a276d9baad94767094ca56ddf550
+      ref: dbe0de6928a42f5c51aefbb771a912ebd1893d4e
   uyg_video_oynatici:
     git:
       url: https://github.com/taktemurr-ops/uyg-video-oynatici
-      ref: bcf62413b493745ad3009e263b85584fe712ff55
+      ref: a21f39774541f9e66171e95de7a74d4840d98bc3
   uyg_gizli_album:
     git:
       url: https://github.com/taktemurr-ops/uyg-gizli-album
-      ref: 97a23291a7687954722c75a53ed8979f258ed269
+      ref: 7ea2cd1cd97579183bf1e6aec0a147edbefd8131
   uyg_ekran_kaydedici:
     git:
       url: https://github.com/taktemurr-ops/uyg-ekran-kaydedici
-      ref: b5af2810c94247859f71e915a17806da1b47745a
+      ref: 080b945fd5cd58ccf32014afe71649b55d61b941
   uyg_vesikalik_fotograf:
     git:
       url: https://github.com/taktemurr-ops/uyg-vesikalik-fotograf
-      ref: 5ea1ca2d83528ca5b4c8ca4143f612829007ed88
+      ref: 24ecef6a5ee37c3d98ab370c85741ab9b44302a0
   uyg_ekolayzir:
     git:
       url: https://github.com/taktemurr-ops/uyg-ekolayzir
-      ref: cd707fdd4014462476659d9ba226dc80140fc4ad
+      ref: 24769685612845a84f2741600ab32735fcb465bf
   uyg_podcast_oynatici:
     git:
       url: https://github.com/taktemurr-ops/uyg-podcast-oynatici
-      ref: 001261b6035b99d5f9627bac19d90ca5fe3d225d
+      ref: cfa2c25f12c9a11592822003ea34627f7d994a31
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -225,11 +225,11 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 26f8d9cfba86ce95784b7c14fd0d092542169c76
+      ref: ce302f89b16086124bb2d91c75d0b2365e851239
   medya_motoru:
     git:
       url: https://github.com/taktemurr-ops/medya-motoru
-      ref: 97505ff88e7613a87db95dd718e63cf41a1bcb11
+      ref: 727e01aa6c504dffd5d4a14a18db0ed7e602c300
 
 dev_dependencies:
   flutter_test:
