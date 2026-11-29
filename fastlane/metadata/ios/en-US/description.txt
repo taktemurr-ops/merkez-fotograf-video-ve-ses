@@ -1,4 +1,4 @@
-48 tools; most work offline, on your device.
+Photo, Video & Audio brings together 48 tools: photo editing, collages and compression; smart tools such as background removal and photo colourising that run on your device; video trimming, GIFs and slideshows; audio editing, ringtones and podcast recording; drum pads, piano and a synth; logo, invitation and poster design. Most tools work offline, right on your device.
 
 • Photo: Photo Editor, Collage, Crop & Resize, Photo Compressor, Watermark, Images to PDF, Filter Camera, Photo Metadata Remover, Duplicate Photo Finder, Screenshot Editor, Hidden Album, ID & Passport Photo
 • Smart Tools: Background Remover, Auto Subtitles, Photo Colorizer, Photo Enhancer, Face & Plate Blur
