@@ -10,6 +10,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:merkez_fotograf_video_ve_ses/main.dart' as hub;
 import 'package:studio_core/app/services/ads.dart';
@@ -43,6 +44,10 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await loadRealFonts();
+    for (final ch in ['xyz.luan/audioplayers', 'xyz.luan/audioplayers.global']) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(MethodChannel(ch), (call) async => null);
+    }
   });
 
   testWidgets('tasarım ekranları', (tester) async {
