@@ -61,7 +61,12 @@ void main() {
     await s.setLanguage('tr');
     final design = rdDesignFor(cfg.hubId)!;
     final style = rdLookStyle(design, cfg.style);
-    final theme = buildStudioTheme(style.look);
+    // Test ortamında tema yazıları da gerçek yazı tipiyle çizilsin.
+    final base = buildStudioTheme(style.look);
+    final theme = base.copyWith(
+      textTheme: base.textTheme.apply(fontFamily: 'Roboto'),
+      primaryTextTheme: base.primaryTextTheme.apply(fontFamily: 'Roboto'),
+    );
     final tools = <AppTool>[
       for (final id in cfg.featured)
         if (cfg.tool(id) != null) cfg.tool(id)!,
@@ -113,7 +118,7 @@ void main() {
       tester.takeException();
     }
     // Tasarım PDF'inde karşılığı olmayan ekranlar (aynı tasarım diliyle).
-    for (final x in const ['settings','history','language','delete','feedback','consent']) {
+    for (final x in const ['moreapps','settings','history','language','delete','feedback','consent']) {
       await rdAppDebugOpen(ctx, 'home');
       await tester.pump();
       try {
