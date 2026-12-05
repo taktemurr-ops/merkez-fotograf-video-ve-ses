@@ -13,12 +13,12 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 11fc5fe0da0b93c6ba5fdbfd62ab4d68a245926c
+      ref: 59245bdf10f11c6dc0eae1fcb6c22cdd37ad9788
   # Araçların ortak motoru (aynı zamanda yerel eklenti: Media3 / AVFoundation; ONNX Runtime (Android) / Core ML (iOS))
   medya_motoru:
     git:
       url: https://github.com/taktemurr-ops/medya-motoru
-      ref: 88e72e50f404deb78fd6c9e1608679988bea8b1b
+      ref: e9e8d26353863fe6115c18667e265a48e949c527
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_fotograf_duzenleyici:
     git:
@@ -225,11 +225,11 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 11fc5fe0da0b93c6ba5fdbfd62ab4d68a245926c
+      ref: 59245bdf10f11c6dc0eae1fcb6c22cdd37ad9788
   medya_motoru:
     git:
       url: https://github.com/taktemurr-ops/medya-motoru
-      ref: 88e72e50f404deb78fd6c9e1608679988bea8b1b
+      ref: e9e8d26353863fe6115c18667e265a48e949c527
 
 dev_dependencies:
   flutter_test:
