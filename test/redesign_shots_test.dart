@@ -1,0 +1,111 @@
+// Yeni tasarım: merkezin 10 ekranının görüntüsü (Giriş, Ana Sayfa, Keşfet,
+// Detay, Seçim, Araç, Sonuç, merkeze özel ekran, Koleksiyon, Profil)
+// shots/redesign/ altına yazılır; tasarım PNG'leriyle yan yana karşılaştırılır.
+// CI'da ayrı işte çalışır (redesign-shots.yml; etiket: boyut).
+@Tags(['boyut'])
+library;
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:merkez_fotograf_video_ve_ses/main.dart' as hub;
+import 'package:studio_core/app/services/ads.dart';
+import 'package:studio_core/app/services/purchases.dart';
+import 'package:studio_core/app/studio_look.dart';
+import 'package:studio_core/app/approved_hub.dart' show ApprovedLook, rdLookStyle, RdSplashPage;
+import 'package:studio_core/apps/apps.dart';
+import 'package:studio_core/core/save_store.dart';
+import 'package:studio_core/redesign/rd_design.dart';
+import 'package:studio_core/redesign/rd_ui.dart';
+
+import 'layout_check.dart';
+
+final _key = GlobalKey();
+
+Future<void> _shot(WidgetTester tester, String name) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+  await tester.runAsync(() async {
+    final b = _key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final img = await b.toImage(pixelRatio: 2);
+    final data = await img.toByteData(format: ui.ImageByteFormat.png);
+    final f = File('shots/redesign/$name.png');
+    f.parent.createSync(recursive: true);
+    f.writeAsBytesSync(data!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await loadRealFonts();
+  });
+
+  testWidgets('tasarım ekranları', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final cfg = hub.hubConfig;
+    final s = AppServices(hubId: cfg.hubId, backend: MemoryBackend(), ads: NoAdsService(), purchases: NoPurchaseService());
+    await s.load();
+    await s.setConsent(false);
+    await s.setLanguage('tr');
+    final design = rdDesignFor(cfg.hubId)!;
+    final style = rdLookStyle(design, cfg.style);
+    final theme = buildStudioTheme(style.look);
+    final tools = <AppTool>[
+      for (final id in cfg.featured)
+        if (cfg.tool(id) != null) cfg.tool(id)!,
+    ];
+    Widget app(Widget home) => RepaintBoundary(
+          key: _key,
+          child: StudioLookScope(
+            look: style.look,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: theme,
+              darkTheme: theme,
+              themeMode: ThemeMode.dark,
+              locale: const Locale('tr'),
+              builder: (c, child) => AppLook(style: style, child: child ?? const SizedBox()),
+              home: home,
+            ),
+          ),
+        );
+    await tester.pumpWidget(app(RdScope(
+      design: design,
+      lang: 'tr',
+      child: RdSplashPage(
+        title: cfg.localized(cfg.title, 'tr'),
+        arts: [for (final t in tools.take(3)) (double sz) => RdArt(color: t.color, icon: t.icon, size: sz, radius: sz * 0.22)],
+        onStart: () {},
+      ),
+    )));
+    await _shot(tester, '01_Giris');
+    await tester.pumpWidget(app(AppHubShell(config: cfg, services: s, lang: 'tr')));
+    await _shot(tester, '02_Ana_Sayfa');
+    final ctx = tester.element(find.byKey(const ValueKey('rd-shell')));
+    const screens = [
+      ('explore', '03_Kesfet'),
+      ('detail', '04_Icerik_Detayi'),
+      ('select', '05_Secim'),
+      ('tool', '06_Oyun_veya_Arac'),
+      ('result', '07_Sonuc'),
+      ('special', '08_Merkeze_Ozel_Ekran'),
+      ('collection', '09_Koleksiyon'),
+      ('profile', '10_Profil'),
+    ];
+    for (final sc in screens) {
+      await rdAppDebugOpen(ctx, 'home');
+      await tester.pump();
+      await rdAppDebugOpen(ctx, sc.$1);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await _shot(tester, sc.$2);
+      tester.takeException();
+    }
+  }, timeout: const Timeout(Duration(minutes: 5)));
+}
