@@ -112,5 +112,19 @@ void main() {
       await _shot(tester, sc.$2);
       tester.takeException();
     }
-  }, timeout: const Timeout(Duration(minutes: 5)));
+    // Tasarım PDF'inde karşılığı olmayan ekranlar (aynı tasarım diliyle).
+    for (final x in const ['settings','history','language','delete','feedback','consent']) {
+      await rdAppDebugOpen(ctx, 'home');
+      await tester.pump();
+      try {
+        await tester.runAsync(() => rdAppDebugOpen(ctx, x));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+        await _shot(tester, 'x_$x');
+      } catch (e) {
+        // ignore: avoid_print
+        print('ek ekran $x: $e');
+      }
+      tester.takeException();
+    }
+  }, timeout: const Timeout(Duration(minutes: 8)));
 }
