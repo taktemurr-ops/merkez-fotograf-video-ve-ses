@@ -67,8 +67,12 @@ Widget _store({required RdDesign d, required Size box, required bool rtl, requir
   final screen = Size(box.width, box.height - band);
   return Directionality(
     textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-    child: Align(
+    child: OverflowBox(
       alignment: Alignment.topLeft,
+      minWidth: 0,
+      minHeight: 0,
+      maxWidth: double.infinity,
+      maxHeight: double.infinity,
       child: RepaintBoundary(
         key: _shotKey,
         child: SizedBox(
@@ -116,8 +120,12 @@ Widget _feature({required RdDesign d, required String lang, required String titl
   final p = d.p;
   return Directionality(
     textDirection: Strings(lang).rtl ? TextDirection.rtl : TextDirection.ltr,
-    child: Align(
+    child: OverflowBox(
       alignment: Alignment.topLeft,
+      minWidth: 0,
+      minHeight: 0,
+      maxWidth: double.infinity,
+      maxHeight: double.infinity,
       child: RepaintBoundary(
         key: _shotKey,
         child: RdScope(
