@@ -118,7 +118,7 @@ void main() {
       tester.takeException();
     }
     // Tasarım PDF'inde karşılığı olmayan ekranlar (aynı tasarım diliyle).
-    for (final x in const ['moreapps','settings','history','language','delete','feedback','consent']) {
+    for (final x in const ['terms','termstext','kvkk','legalinfo','moreapps','settings','history','language','delete','feedback','consent']) {
       await rdAppDebugOpen(ctx, 'home');
       await tester.pump();
       try {
