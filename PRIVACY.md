@@ -9,7 +9,7 @@ _Son güncelleme / Last updated: 2026-11-29_
 - **Ses dosyaları:** Sistem dosya seçicisiyle sizin seçtikleriniz açılır; müzik kütüphanesi taranmaz.
 - **Kamera** yalnızca filtreli kamera ve zaman atlamalı video açıkken kullanılır.
 - **Mikrofon** yalnızca siz kayıt başlattığınızda (podcast, ses değiştirici, ses düzenleyici, gürültü azaltma) kullanılır; kayıtlar cihazınızda kalır.
-- **Cihazda yapay zekâ:** Arka plan silme, fotoğraf iyileştirme, renklendirme, yüz/plaka bulma ve otomatik altyazı cihazınızda çalışır; görüntü ve ses gönderilmez. Yüz ve yazı bulma Google ML Kit'in cihaz üzerindeki modelleriyle yapılır.
+- **Cihazda otomatik işleme:** Arka plan silme, fotoğraf iyileştirme, renklendirme, yüz/plaka bulma ve otomatik altyazı cihazınızda çalışır; görüntü ve ses gönderilmez. Yüz ve yazı bulma Google ML Kit'in cihaz üzerindeki modelleriyle yapılır.
 - **İsteğe bağlı indirmeler:** Otomatik altyazı modeli (Hugging Face, whisper.cpp deposu) ve deneysel renklendirme modeli (GitHub) yalnızca siz düğmeye bastığınızda bir kez indirilir; bu isteklerde kişisel veri gönderilmez.
 - **Ekran kaydedici (yalnız Android):** Kayıt, sistemin "ekran kaydı/yayın" onayını siz verdiğinizde başlar; kayıt sürerken bildirimde görünür. Mikrofon yalnız siz "mikrofon sesi" seçeneğini açarsanız kullanılır. Video cihazınıza kaydedilir, hiçbir yere gönderilmez.
 - **Gizli albüm:** Seçtiğiniz fotoğraf ve videolar, parolanızdan türetilen anahtarla (AES-256-GCM) şifrelenip uygulamanın kendi alanında saklanır. Parola hiçbir yere gönderilmez ve saklanmaz; unutulursa içerik açılamaz (arka kapı yoktur).
@@ -29,7 +29,7 @@ _Son güncelleme / Last updated: 2026-11-29_
 - **Audio files:** only the files you choose in the system file picker are opened; your music library is not scanned.
 - The **camera** is used only while the filter camera or time-lapse tool is open.
 - The **microphone** is used only when you start a recording (podcast, voice changer, audio editor, noise reducer); recordings stay on your device.
-- **On-device AI:** background removal, photo enhancement, colourisation, face/plate detection and auto subtitles run on your device; images and audio are not sent anywhere. Face and text detection use Google ML Kit's on-device models.
+- **On-device automatic processing:** background removal, photo enhancement, colourisation, face/plate detection and auto subtitles run on your device; images and audio are not sent anywhere. Face and text detection use Google ML Kit's on-device models.
 - **Optional downloads:** the subtitle model (Hugging Face, whisper.cpp repository) and the experimental colourisation model (GitHub) are downloaded once, only when you tap the button; no personal data is sent.
 - **Screen recorder (Android only):** recording starts only after you approve the system screen-capture prompt and is shown in a notification while it runs. The microphone is used only if you turn on "microphone audio". The video is saved on your device and sent nowhere.
 - **Hidden album:** the photos and videos you choose are encrypted (AES-256-GCM) with a key derived from your password and kept in the app's own storage. The password is never sent or stored; if forgotten, the content cannot be opened (there is no back door).
