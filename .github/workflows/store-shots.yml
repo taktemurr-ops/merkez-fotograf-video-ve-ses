@@ -40,7 +40,7 @@ jobs:
       - name: Linux build tools and fonts (Noto for all 33 languages)
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev xvfb libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev libjsoncpp-dev \
+          sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev xvfb libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev libjsoncpp-dev libjson-glib-dev \
             libmpv-dev mpv fonts-noto-core fonts-noto-cjk fonts-noto-ui-core fonts-noto-color-emoji
           fc-cache -f >/dev/null
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
