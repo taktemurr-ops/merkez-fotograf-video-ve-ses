@@ -78,12 +78,30 @@ const _appResult = <String>[
   'Tingnan ang oras ng paggamit at kasaysayan',
 ];
 
-String _join(String name, String tagline) =>
-    tagline.trim().isEmpty || tagline.trim() == name.trim() ? name : '$name · ${tagline.trim()}';
+/// Başlık iki satırda okunaklı kalsın: uzun metinde önce ":" / ";" öncesi
+/// ilk bölüm, o da sığmazsa yedek metin.
+String _short(String text, String fallback, {int max = 60}) {
+  final t = text.trim();
+  if (t.isNotEmpty && t.runes.length <= max) return t;
+  final head = t.split(RegExp(r'[:;：；]')).first.trim();
+  if (head.isNotEmpty && head.runes.length <= max) return head;
+  return fallback;
+}
+
+/// "Ad · tanıtım"; uzunsa "Ad · tanıtımın ilk bölümü", o da uzunsa tanıtım ya da ad.
+String _join(String name, String tagline, {int max = 50}) {
+  final tag = tagline.trim();
+  if (tag.isEmpty || tag == name.trim()) return name;
+  final head = tag.split(RegExp(r'[:;：；]')).first.trim();
+  for (final c in ['$name · $tag', '$name · $head', tag, head]) {
+    if (c.runes.length <= max) return c;
+  }
+  return name;
+}
 
 /// Oyun merkezi: ekran adı -> başlık (home, explore, detail, play, result).
-Map<String, String> storeGameCaptions(String lang, {required String hubTagline, required String game, required String gameTagline}) => {
-      'home': hubTagline,
+Map<String, String> storeGameCaptions(String lang, {required String hubTagline, required String game, required String gameTagline, String hubTitle = ''}) => {
+      'home': _short(hubTagline, hubTitle.isEmpty ? hubTagline : hubTitle),
       'explore': const T('Tüm oyunları keşfet', 'Discover all games').of(lang),
       'detail': game,
       'play': _join(game, gameTagline),
@@ -91,8 +109,8 @@ Map<String, String> storeGameCaptions(String lang, {required String hubTagline, 
     };
 
 /// Uygulama merkezi: ekran adı -> başlık (home, detail, tool, explore, result).
-Map<String, String> storeAppCaptions(String lang, {required String hubTagline, required String tool, required String toolTagline}) => {
-      'home': hubTagline,
+Map<String, String> storeAppCaptions(String lang, {required String hubTagline, required String tool, required String toolTagline, String hubTitle = ''}) => {
+      'home': _short(hubTagline, hubTitle.isEmpty ? hubTagline : hubTitle),
       'detail': tool,
       'tool': _join(tool, toolTagline),
       'explore': const T('Tüm araçları keşfet, favorilerine ekle', 'Discover all tools, add favourites').of(lang),
