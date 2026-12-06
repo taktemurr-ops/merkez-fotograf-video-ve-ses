@@ -23,6 +23,8 @@ import 'package:studio_core/core/strings.dart';
 import 'package:studio_core/redesign/rd_design.dart';
 import 'package:studio_core/redesign/rd_ui.dart';
 
+import 'store_captions.dart';
+
 
 /// Hedefler: ad, mantıksal boyut, piksel oranı.
 /// Play: telefon 1080×1920, 7" tablet 1200×1920, 10" tablet 1600×2560.
@@ -224,18 +226,24 @@ void main() {
     const screens = ['home', 'detail', 'tool', 'explore', 'result'];
     const only = String.fromEnvironment('LANGS');
     final langs = only.isEmpty ? Strings.languages : only.split(',');
-    // Başlıklar: merkezin kısa tanıtımı ve öne çıkan araçların tanıtımları.
-    List<String> captions(String lang) => [
-          Strings.pick(cfg.tagline, lang),
-          for (final t in tools.take(4)) Strings.pick(t.tagline, lang),
-        ];
+    // Kabuğun Detay, Araç ve Sonuç ekranlarında açtığı araç (ana sayfa sırası,
+    // öne çıkanlar): başlıklar her görselin gösterdiği ekrana göre yazılır.
+    AppTool? subject;
+    for (final id in [...?design.appArt?.home, ...cfg.featured]) {
+      subject ??= cfg.tool(id);
+    }
+    final shown = subject ?? cfg.tools.first;
+    Map<String, String> captions(String lang) => storeAppCaptions(lang,
+        hubTagline: Strings.pick(cfg.tagline, lang),
+        tool: Strings.pick(shown.title, lang),
+        toolTagline: Strings.pick(shown.tagline, lang));
     var count = 0;
     for (final lang in langs) {
       await s.setLanguage(lang);
       final rtl = Strings(lang).rtl;
       final cap = captions(lang);
       for (final (kind, box, ratio) in _targets) {
-        _caption.value = cap.first;
+        _caption.value = cap['home']!;
         await tester.pumpWidget(_store(
           d: design,
           box: box,
@@ -261,7 +269,7 @@ void main() {
         for (var k = 0; k < screens.length; k++) {
           await rdAppDebugOpen(ctx, 'home');
           await tester.pump();
-          _caption.value = cap[k % cap.length];
+          _caption.value = cap[screens[k]] ?? '';
           if (screens[k] != 'home') {
             await rdAppDebugOpen(ctx, screens[k]);
             await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
