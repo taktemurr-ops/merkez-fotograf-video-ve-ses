@@ -293,7 +293,7 @@ jobs:
           pip install -q pillow
           python tool/generate_assets.py
           IMG="--skip_upload_images true --skip_upload_screenshots true"
-          if gh release download store -R "$GITHUB_REPOSITORY" -p store-graphics.zip; then
+          if gh release download test -R "$GITHUB_REPOSITORY" -p redesign-store-graphics.zip -O store-graphics.zip || gh release download store -R "$GITHUB_REPOSITORY" -p store-graphics.zip; then
             mkdir -p sg && (cd sg && unzip -q ../store-graphics.zip)
             python tool/play_prepare.py sg && IMG="--sync_image_upload true"
           else
