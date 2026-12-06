@@ -13,7 +13,7 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 4a1b380cf0c923fb007612eb7b0e3ac87531e485
+      ref: 73e8d25a77ae1f8ea82380c7759330279f1942a9
   # Araçların ortak motoru (aynı zamanda yerel eklenti: Media3 / AVFoundation; ONNX Runtime (Android) / Core ML (iOS))
   medya_motoru:
     git:
@@ -225,7 +225,7 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 4a1b380cf0c923fb007612eb7b0e3ac87531e485
+      ref: 73e8d25a77ae1f8ea82380c7759330279f1942a9
   medya_motoru:
     git:
       url: https://github.com/taktemurr-ops/medya-motoru
@@ -247,6 +247,32 @@ flutter:
   assets:
     - assets/config/
     - assets/branding/
+    - assets/rd/
+  # Yeni tasarım yazı tipi (Fira Sans, SIL Open Font License 1.1; assets/fonts/FiraSans-OFL.txt).
+  fonts:
+    - family: RdFira
+      fonts:
+        - asset: assets/fonts/FiraSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/FiraSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/FiraSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/FiraSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/FiraSans-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/FiraSans-Black.ttf
+          weight: 900
+        - asset: assets/fonts/FiraSans-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/FiraSans-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/FiraSans-BlackItalic.ttf
+          weight: 900
+          style: italic
 
 flutter_launcher_icons:
   android: true

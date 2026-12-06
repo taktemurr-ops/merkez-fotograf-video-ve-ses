@@ -27,6 +27,11 @@ import 'layout_check.dart';
 final _key = GlobalKey();
 
 Future<void> _shot(WidgetTester tester, String name) async {
+  // Varlık çizimleri (assets/rd) gerçek zamanda çözülsün.
+  for (var k = 0; k < 3; k++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+    await tester.pump();
+  }
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
   }
@@ -44,6 +49,11 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await loadRealFonts();
+    final fira = FontLoader('RdFira');
+    for (final f in Directory('assets/fonts').listSync().whereType<File>().where((f) => f.path.contains('FiraSans-') && f.path.endsWith('.ttf'))) {
+      fira.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+    }
+    await fira.load();
     for (final ch in ['xyz.luan/audioplayers', 'xyz.luan/audioplayers.global']) {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(MethodChannel(ch), (call) async => null);
@@ -64,8 +74,8 @@ void main() {
     // Test ortamında tema yazıları da gerçek yazı tipiyle çizilsin.
     final base = buildStudioTheme(style.look);
     final theme = base.copyWith(
-      textTheme: base.textTheme.apply(fontFamily: 'Roboto'),
-      primaryTextTheme: base.primaryTextTheme.apply(fontFamily: 'Roboto'),
+      textTheme: base.textTheme.apply(fontFamily: design.appArt?.font ?? 'Roboto'),
+      primaryTextTheme: base.primaryTextTheme.apply(fontFamily: design.appArt?.font ?? 'Roboto'),
     );
     final tools = <AppTool>[
       for (final id in cfg.featured)
