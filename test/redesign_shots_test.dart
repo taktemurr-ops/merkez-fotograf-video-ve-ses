@@ -5,6 +5,7 @@
 @Tags(['boyut'])
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -69,6 +70,22 @@ void main() {
     await s.load();
     await s.setConsent(false);
     await s.setLanguage('tr');
+    // Örnek kullanım (tasarımdaki gibi kayıtlı araçlar, son açılanlar, bu haftaki kullanım).
+    final seed = [...?rdDesignFor(hub.hubConfig.hubId)?.appArt?.home, ...hub.hubConfig.featured]
+        .where((id) => hub.hubConfig.tool(id) != null)
+        .toSet()
+        .take(5)
+        .toList();
+    for (final id in seed.take(4)) {
+      await s.toggleFavorite(id);
+    }
+    for (final id in seed.reversed) {
+      await s.touchRecent(id);
+    }
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await s.backend.write('${hub.hubConfig.hubId}.rd.log', jsonEncode([
+      for (var i = 0; i < 9; i++) {'id': seed[i % seed.length], 't': now - i * 9 * 3600 * 1000, 'sec': 120 + 40 * i},
+    ]));
     final design = rdDesignFor(cfg.hubId)!;
     final style = rdLookStyle(design, cfg.style);
     // Test ortamında tema yazıları da gerçek yazı tipiyle çizilsin.
