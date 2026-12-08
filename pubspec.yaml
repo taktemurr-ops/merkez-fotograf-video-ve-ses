@@ -13,7 +13,7 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 2181eb1877a4b303c9422572806d4ccdd668c8db
+      ref: 6b19c45c50e7ff7a8f2669fc98cabc1f0291035b
   # Araçların ortak motoru (aynı zamanda yerel eklenti: Media3 / AVFoundation; ONNX Runtime (Android) / Core ML (iOS))
   medya_motoru:
     git:
@@ -225,7 +225,7 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 2181eb1877a4b303c9422572806d4ccdd668c8db
+      ref: 6b19c45c50e7ff7a8f2669fc98cabc1f0291035b
   medya_motoru:
     git:
       url: https://github.com/taktemurr-ops/medya-motoru
