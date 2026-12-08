@@ -114,5 +114,5 @@ Map<String, String> storeAppCaptions(String lang, {required String hubTagline, r
       'detail': tool,
       'tool': _join(tool, toolTagline),
       'explore': const T('Tüm araçları keşfet, favorilerine ekle', 'Discover all tools, add favourites').of(lang),
-      'result': Strings.pick(_appResult, lang),
+      'result': const T('Çevrimdışı, hızlı ve sade araçlar', 'Offline, fast and simple tools').of(lang),
     };
