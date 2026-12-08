@@ -41,43 +41,6 @@ const _gameResult = <String>[
   'Tingnan ang iyong oras at iskor',
 ];
 
-/// Araç sonucu ekranı (kullanım süresi, açılış, geçmiş kutuları).
-const _appResult = <String>[
-  'Kullanım süreni ve geçmişini gör',
-  'See your usage time and history',
-  'Sieh deine Nutzungszeit und deinen Verlauf',
-  'Mira tu tiempo de uso y tu historial',
-  'Voyez votre temps d\'utilisation et votre historique',
-  'شاهد مدة استخدامك وسجلّك',
-  'مدت استفاده و سابقه‌ات را ببین',
-  'ראו את זמן השימוש וההיסטוריה שלכם',
-  'اپنے استعمال کا وقت اور تاریخچہ دیکھیں',
-  'Смотрите время использования и историю',
-  'Дивіться час використання та історію',
-  'Zobacz czas użycia i historię',
-  'Podívej se na dobu používání a historii',
-  'Vezi-ți timpul de utilizare și istoricul',
-  'Nézd meg a használati idődet és az előzményeket',
-  'Δες τον χρόνο χρήσης και το ιστορικό σου',
-  'Guarda il tempo di utilizzo e la cronologia',
-  'Veja seu tempo de uso e histórico',
-  'Bekijk je gebruikstijd en geschiedenis',
-  'Se din användningstid och historik',
-  'Se din brugstid og historik',
-  'Se brukstiden og historikken din',
-  'Katso käyttöaikasi ja historiasi',
-  '利用時間と履歴をチェック',
-  '사용 시간과 기록을 확인하세요',
-  '查看你的使用时长和记录',
-  'अपने उपयोग का समय और इतिहास देखें',
-  'আপনার ব্যবহারের সময় ও ইতিহাস দেখুন',
-  'Lihat waktu penggunaan dan riwayatmu',
-  'Lihat masa penggunaan dan sejarah anda',
-  'ดูเวลาใช้งานและประวัติของคุณ',
-  'Xem thời gian sử dụng và lịch sử của bạn',
-  'Tingnan ang oras ng paggamit at kasaysayan',
-];
-
 /// Başlık iki satırda okunaklı kalsın: uzun metinde önce ":" / ";" öncesi
 /// ilk bölüm, o da sığmazsa yedek metin.
 String _short(String text, String fallback, {int max = 60}) {
